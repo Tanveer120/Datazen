@@ -1,0 +1,32 @@
+{
+  "name": "@datazen/phase0",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "run:all": "tsx run-all.ts",
+    "run:01": "tsx 01-connect.ts",
+    "run:02": "tsx 02-pool.ts",
+    "run:03": "tsx 03-binds.ts",
+    "run:04": "tsx 04-execute-many.ts",
+    "run:05": "tsx 05-result-set.ts",
+    "run:06": "tsx 06-query-stream.ts",
+    "run:07": "tsx 07-timeout.ts",
+    "run:08": "tsx 08-cancel.ts",
+    "run:09": "tsx 09-session-callback.ts",
+    "run:10": "tsx 10-clob.ts",
+    "run:11": "tsx 11-fetch-as-string.ts",
+    "run:12": "tsx 12-gtt-affinity.ts",
+    "run:13": "tsx 13-wrap-probe.ts"
+  },
+  "dependencies": {
+    "oracledb": "^6.8.0",
+    "dotenv": "^16.4.7",
+    "exceljs": "^4.4.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.3",
+    "tsx": "^4.19.4",
+    "@types/node": "^22.15.3"
+  }
+}

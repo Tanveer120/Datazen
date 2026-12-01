@@ -1,0 +1,38 @@
+{
+  "name": "datazen",
+  "version": "0.1.0",
+  "private": true,
+  "description": "DataZen - Internal Oracle Reporting Platform",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev:api\" \"npm run dev:web\"",
+    "dev:api": "cross-env NODE_OPTIONS=--max-http-header-size=2097152 tsx watch apps/api/src/server.ts",
+    "dev:web": "cd apps/web && npm run dev",
+    "start": "node --max-http-header-size=2097152 apps/api/dist/server.js",
+    "build": "npm run build:shared && npm run build:api && npm run build:web",
+    "build:shared": "cd packages/shared && npm run build",
+    "build:api": "cd apps/api && npm run build",
+    "build:web": "cd apps/web && npm run build",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "eslint . --ext .ts,.tsx",
+    "typecheck": "npm --workspaces run typecheck",
+    "migrate": "tsx database/migrate.ts",
+    "migrate:status": "tsx database/migrate.ts --status",
+    "bootstrap:admin": "tsx scripts/bootstrap-admin.ts",
+    "phase0:run": "tsx tests/phase0/run-all.ts"
+  },
+  "devDependencies": {
+    "@typescript-eslint/eslint-plugin": "^8.74.0",
+    "@typescript-eslint/parser": "^8.74.0",
+    "concurrently": "^9.1.2",
+    "cross-env": "^7.0.3",
+    "eslint": "^10.16.0",
+    "tsx": "^4.19.4",
+    "typescript": "^5.7.3",
+    "vitest": "^3.2.1"
+  }
+}

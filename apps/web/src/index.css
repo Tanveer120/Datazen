@@ -1,0 +1,15 @@
+@import "./styles/tokens.css";
+@import "./styles/sketch.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  font-family: var(--font-body);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: var(--gradient-canvas);
+  min-height: 100vh;
+}

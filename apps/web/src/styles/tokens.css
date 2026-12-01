@@ -1,0 +1,147 @@
+/* ═══════════════════════════════════════════════
+   DataZen Design Tokens — Hand-Drawn Blueprint Theme
+   ═══════════════════════════════════════════════ */
+
+:root {
+  /* ── Canvas (graph-paper background) ── */
+  --canvas-bg: #F8F7F4;
+  --canvas-grid: #D6E4F0;
+  --canvas-grid-strong: #BDD0E7;
+
+  /* ── Surfaces ── */
+  --surface-paper: #FFFFFF;
+  --surface-card: #FFFFFF;
+  --surface-raised: #F0F4FA;
+  --surface-input: #FFFFFF;
+  --surface-hover: #EBF2FA;
+  --surface-selected: #E3EDF9;
+
+  /* ── Blue ink palette ── */
+  --ink-navy: #1B3A5C;
+  --ink-dark: #2B5EA7;
+  --ink-mid: #3A7BD5;
+  --ink-light: #6BA3E8;
+  --ink-faint: #A8C8F0;
+  --ink-wash: #D6E6F8;
+  --ink-bg: #EEF4FC;
+
+  /* ── Sketch border styles ── */
+  --sketch-border: #4A80B4;
+  --sketch-border-light: #8BB5D9;
+  --sketch-border-focus: #2B5EA7;
+  --sketch-border-divider: #D0DFF0;
+  --sketch-border-dashed: #7AAED4;
+
+  /* ── Accent colors ── */
+  --accent: #2B5EA7;
+  --accent-light: #4A90D9;
+  --accent-dark: #1A3D78;
+  --accent-bg: rgba(43, 94, 167, 0.08);
+  --accent-bg-strong: rgba(43, 94, 167, 0.15);
+
+  /* ── Text ── */
+  --text-primary: #1B3A5C;
+  --text-secondary: #4A6D8C;
+  --text-muted: #7A9AB8;
+  --text-inverse: #FFFFFF;
+  --text-link: #2B5EA7;
+
+  /* ── Status (slightly muted, hand-drawn feel) ── */
+  --status-success: #2E8B57;
+  --status-success-bg: rgba(46, 139, 87, 0.10);
+  --status-warning: #CC8400;
+  --status-warning-bg: rgba(204, 132, 0, 0.10);
+  --status-error: #C0392B;
+  --status-error-bg: rgba(192, 57, 43, 0.10);
+  --status-info: #2B5EA7;
+  --status-info-bg: rgba(43, 94, 167, 0.10);
+
+  /* ── Radius (slightly imperfect for sketch feel) ── */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 10px;
+  --radius-2xl: 12px;
+  --radius-pill: 999px;
+
+  /* ── Shadows (soft paper shadows) ── */
+  --shadow-sm: 1px 2px 4px rgba(27, 58, 92, 0.06);
+  --shadow-md: 2px 3px 8px rgba(27, 58, 92, 0.08);
+  --shadow-lg: 3px 5px 16px rgba(27, 58, 92, 0.10);
+  --shadow-card: 2px 3px 8px rgba(27, 58, 92, 0.06), 0 1px 0 rgba(27, 58, 92, 0.03);
+  --shadow-glow: 0 0 0 3px rgba(43, 94, 167, 0.15);
+
+  /* ── Typography ── */
+  --font-heading: 'Poppins', sans-serif;
+  --font-body: 'Poppins', sans-serif;
+  --font-logo: 'MonteCarlo', cursive;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.8rem;
+  --text-base: 0.9rem;
+  --text-md: 1rem;
+  --text-lg: 1.15rem;
+  --text-xl: 1.35rem;
+  --text-2xl: 1.75rem;
+  --text-3xl: 2.2rem;
+
+  /* ── Spacing ── */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+
+  /* ── Transitions ── */
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+  --duration-fast: 150ms;
+  --duration-normal: 250ms;
+  --duration-slow: 400ms;
+
+  /* ═══ BACKWARD COMPAT ALIASES ═══ */
+  --surface-0: var(--canvas-bg);
+  --surface-1: var(--surface-paper);
+  --surface-2: var(--surface-card);
+  --surface-3: var(--surface-raised);
+  --surface-bg: var(--canvas-bg);
+  --surface-card: var(--surface-paper);
+  --surface-input: var(--surface-input);
+  --ink-primary: var(--text-primary);
+  --ink-secondary: var(--text-secondary);
+  --ink-tertiary: var(--text-muted);
+  --ink-inverse: var(--text-inverse);
+  --border-default: var(--sketch-border-light);
+  --border-focus: var(--sketch-border-focus);
+  --border-divider: var(--sketch-border-divider);
+  --accent-hover: var(--accent-light);
+  --accent-active: var(--accent-dark);
+  --font-sans: var(--font-body);
+
+  /* ── Glass alias overrides (for backward compat) ── */
+  --glass-panel: var(--surface-paper);
+  --glass-card: var(--surface-card);
+  --glass-raised: var(--surface-raised);
+  --glass-input: var(--surface-input);
+  --glass-hover: var(--surface-hover);
+  --glass-border: var(--sketch-border-light);
+  --glass-border-hover: var(--sketch-border);
+  --glass-border-focus: var(--sketch-border-focus);
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

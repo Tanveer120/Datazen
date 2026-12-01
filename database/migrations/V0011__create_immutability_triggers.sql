@@ -1,0 +1,47 @@
+-- V0011__create_immutability_triggers.sql
+-- Prevent modification of published/superseded version definitions
+-- Using EXECUTE IMMEDIATE to protect PL/SQL semicolons from statement splitter
+
+BEGIN
+  EXECUTE IMMEDIATE '
+    CREATE OR REPLACE TRIGGER TRG_RV_IMMUTABLE_AFTER_PUBLISH
+    BEFORE UPDATE ON REPORT_VERSIONS
+    FOR EACH ROW
+    BEGIN
+      IF :OLD.STATUS IN (''PUBLISHED'', ''SUPERSEDED'', ''ARCHIVED'') THEN
+        IF :NEW.SQL_TEXT != :OLD.SQL_TEXT
+           OR :NEW.ADMIN_BASE_FILTER_JSON != :OLD.ADMIN_BASE_FILTER_JSON
+           OR :NEW.VISUAL_DEFINITION_JSON != :OLD.VISUAL_DEFINITION_JSON
+           OR :NEW.DEFAULT_SORT_JSON != :OLD.DEFAULT_SORT_JSON
+           OR NVL(:NEW.ROW_LIMIT, -1) != NVL(:OLD.ROW_LIMIT, -1)
+           OR NVL(:NEW.TIMEOUT_SECONDS, -1) != NVL(:OLD.TIMEOUT_SECONDS, -1)
+           OR :NEW.REPORT_MODE != :OLD.REPORT_MODE
+           OR NVL(:NEW.SQL_MODE, ''X'') != NVL(:OLD.SQL_MODE, ''X'')
+        THEN
+          RAISE_APPLICATION_ERROR(-20001, ''Cannot modify definition of a '' || :OLD.STATUS || '' version'');
+        END IF;
+      END IF;
+    END;
+  ';
+END;
+/
+
+BEGIN
+  EXECUTE IMMEDIATE '
+    CREATE OR REPLACE TRIGGER TRG_RV_STATUS_IMMUTABLE
+    BEFORE UPDATE OF STATUS ON REPORT_VERSIONS
+    FOR EACH ROW
+    BEGIN
+      IF :OLD.STATUS = ''PUBLISHED'' AND :NEW.STATUS NOT IN (''SUPERSEDED'', ''ARCHIVED'') THEN
+        RAISE_APPLICATION_ERROR(-20002, ''PUBLISHED version can only transition to SUPERSEDED or ARCHIVED'');
+      END IF;
+      IF :OLD.STATUS = ''SUPERSEDED'' AND :NEW.STATUS NOT IN (''ARCHIVED'') THEN
+        RAISE_APPLICATION_ERROR(-20003, ''SUPERSEDED version can only transition to ARCHIVED'');
+      END IF;
+      IF :OLD.STATUS = ''ARCHIVED'' THEN
+        RAISE_APPLICATION_ERROR(-20004, ''ARCHIVED version is final'');
+      END IF;
+    END;
+  ';
+END;
+/

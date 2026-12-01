@@ -1,0 +1,17 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "module": "Node16",
+    "moduleResolution": "Node16",
+    "outDir": "./dist",
+    "rootDir": "./src",
+    "composite": true,
+    "paths": {
+      "@datazen/shared": ["../../packages/shared/src"],
+      "@datazen/shared/*": ["../../packages/shared/src/*"],
+      "@corpus/shared": ["../../packages/shared/src"],
+      "@corpus/shared/*": ["../../packages/shared/src/*"]
+    }
+  },
+  "include": ["src"]
+}
